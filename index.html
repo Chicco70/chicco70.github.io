@@ -112,12 +112,15 @@
             <div class="tags"><span class="tag">CIS</span><span class="tag">OpenSCAP</span><span class="tag">Lynis</span><span class="tag">PAM</span></div>
           </div>
           <ul>
-            <li>Profile <code>desktop</code>, <code>server</code>, <code>secure</code> und <code>kiosk</code></li>
-            <li>SSH, PAM, sudo, sysctl, Dateirechte und Mount-Optionen</li>
+            <li>Profile <code>desktop</code>, <code>server</code>, <code>secure</code> und <code>kiosk</code>; <code>secure</code> geht in Richtung CIS Level 2</li>
+            <li>Ubuntu 24.04 und 26.04 auf amd64 und arm64, das neue sudo-rs wird erkannt</li>
+            <li>SSH, PAM, sudo, sysctl, Dateirechte und Mount-Optionen, auch für eigene Partitionen wie <code>/var/log</code>, <code>/var/log/audit</code> und <code>/home</code></li>
             <li>auditd, AIDE, fail2ban, AppArmor und Firewall, auf Wunsch auch ausgehend nur mit Freigaben</li>
+            <li>GRUB-Passwort und sichtbares Startmenü auf Rückfrage, Hinweise zu Verschlüsselung und Secure Boot</li>
             <li><code>--dry-run</code> und <code>--diff</code> zeigen vorher, was sich ändert</li>
             <li>Rollback mit Manifest und SHA256-Prüfsummen</li>
-            <li>Berichte aus OpenSCAP und Lynis gesammelt im Projektordner, Ausnahmen begründet dokumentiert</li>
+            <li>Prüfung auch ohne Internet: Pakete und Prüfregeln für OpenSCAP und Lynis hält jeder Lauf im Projektordner aktuell, auch über den eigenen Mirror</li>
+            <li>Logs und Berichte je Lauf mit Rechnername, Datum und Uhrzeit, Ausnahmen begründet dokumentiert</li>
           </ul>
         </article>
 
