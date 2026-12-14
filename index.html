@@ -20,8 +20,9 @@
       <span class="badge">Ubuntu 24.04 LTS</span>
       <span class="badge">Ubuntu 26.04 LTS</span>
       <span class="badge">amd64 · arm64</span>
-      <span class="badge">NVIDIA DGX Spark</span>
+      <span class="badge">NVIDIA DGX Spark · HP ZGX Nano</span>
       <span class="badge">CIS Level 1 · BSI</span>
+      <span class="badge">CIS-Benchmark v2.0.0</span>
     </div>
   </div>
 </header>
@@ -50,13 +51,15 @@
           <div>
             <h3>ISO-Partitionen</h3>
             <p class="role">Installation</p>
-            <p>Installer-Stick mit Autoinstall für zwei Gerätetypen: verschlüsselte Laptops und NVIDIA DGX Spark. Das Partitionslayout lässt sich nach der Installation kaum noch ändern, deshalb wird es gleich richtig angelegt.</p>
+            <p>Installer-Stick mit Autoinstall für verschlüsselte Laptops und für NVIDIA DGX Spark bzw. HP ZGX Nano, wahlweise mit DGX OS oder Ubuntu Server 26.04. Das Partitionslayout lässt sich nach der Installation kaum noch ändern, deshalb wird es gleich richtig angelegt.</p>
             <div class="tags"><span class="tag">autoinstall</span><span class="tag">LUKS2</span><span class="tag">TPM2</span><span class="tag">LVM</span></div>
           </div>
           <ul>
             <li><strong>Laptop (Ubuntu 26.04, amd64):</strong> LUKS2 mit LVM, Entsperren über TPM2 an den Secure-Boot-Zustand gebunden</li>
-            <li>Wiederherstellungsschlüssel wird auf dem Stick gesichert, sonst bricht die Installation ab</li>
+            <li>Wiederherstellungsschlüssel wird auf dem Stick gesichert, sonst bricht die Installation ab. Die TPM2-Werkzeuge liegen geprüft auf dem Stick, die Installation braucht kein Netz</li>
             <li><strong>NVIDIA DGX Spark (DGX OS 7.4, arm64):</strong> CIS-Layout im Installer von NVIDIA</li>
+            <li><strong>HP ZGX Nano G1 / DGX Spark (Ubuntu Server 26.04.1, arm64):</strong> CIS-Layout, Desktop auf Deutsch und die NVIDIA-Software komplett vom Stick: Treiber 580, CUDA 13.1, Container Toolkit, AI Workbench, DGX Dashboard und DCGM. Pakete werden per SHA256 geprüft</li>
+            <li>Benutzer wird schon im Installer angelegt, nicht erst beim ersten Start</li>
             <li>Eigene Volumes für <code>/var</code>, <code>/var/tmp</code>, <code>/var/log</code>, <code>/var/log/audit</code>, <code>/tmp</code> und <code>/home</code></li>
             <li>Mount-Optionen <code>nodev</code>, <code>nosuid</code> und <code>noexec</code> direkt bei der Installation</li>
             <li>Größen dynamisch nach Platte, mit Reserve in der Volume Group</li>
@@ -78,6 +81,7 @@
             <li>Benutzer und Pakete</li>
             <li>VS Code, Chromium und LM Studio</li>
             <li>ClamAV mit Konfiguration und geplanten Scans</li>
+            <li>Netzwerkprüfung mit wget, curl oder direkter TCP-Verbindung, auch über IPv6. Läuft damit auch auf Ubuntu 26.04, wo wget fehlt</li>
             <li>Prüfung und Zusammenfassung am Ende</li>
           </ul>
         </article>
@@ -97,6 +101,7 @@
             <li>Für Windows-Server ohne Internet: Defender-Signaturen, installiert nur mit gültiger Microsoft-Signatur, und eine Ablage für Veeam-Updates mit Prüfsummen</li>
             <li>Update-Repository für die Veeam Software Appliance</li>
             <li>Startseite mit einer Kurzanleitung je Ordner: was dort liegt und wie man Clients anbindet</li>
+            <li>Der Sync-Dienst korrigiert vor jedem Lauf Besitzer und Rechte, auch nach einem Lauf von Hand als root</li>
             <li>Speicherprüfung vor der Installation. Aufgeräumt wird nur mit der Originalquelle, nie im Intranet oder offline</li>
             <li>Ein Skript stellt Clients um und kann jeden Lauf zurücknehmen. Der interne Mirror wird beim ersten Lauf abgefragt und gespeichert.</li>
             <li>Ein Skript passt kopierte Systeme an: Name, Netzwerk, Kennungen, Benutzer</li>
@@ -114,7 +119,10 @@
           <ul>
             <li>Profile <code>desktop</code>, <code>server</code>, <code>secure</code> und <code>kiosk</code>; <code>secure</code> geht in Richtung CIS Level 2</li>
             <li>Ubuntu 24.04 und 26.04 auf amd64 und arm64, das neue sudo-rs wird erkannt</li>
+            <li>Abgleich mit dem CIS-Benchmark für 24.04 (v2.0.0) und 26.04: rund 300 von 332 Empfehlungen umgesetzt, Abweichungen einzeln begründet</li>
             <li>SSH, PAM, sudo, sysctl, Dateirechte und Mount-Optionen, auch für eigene Partitionen wie <code>/var/log</code>, <code>/var/log/audit</code> und <code>/home</code></li>
+            <li>SSH bevorzugt den Post-Quanten-Schlüsseltausch <code>mlkem768x25519-sha256</code>, wenn der Server ihn kennt</li>
+            <li>Paketquellen nur ohne unsichere oder schwache Signaturen, Zeit über chrony mit eigenen NTP-Servern, WLAN-Treiber auf Servern sperrbar</li>
             <li>auditd, AIDE, fail2ban, AppArmor und Firewall, auf Wunsch auch ausgehend nur mit Freigaben</li>
             <li>GRUB-Passwort und sichtbares Startmenü auf Rückfrage, Hinweise zu Verschlüsselung und Secure Boot</li>
             <li><code>--dry-run</code> und <code>--diff</code> zeigen vorher, was sich ändert</li>
@@ -168,7 +176,7 @@ sudo bash hardening.sh --profile desktop --only 28,30 --scan</pre>
 
 <footer>
   <div class="wrap">
-    <p>Chicco70 · Beispiele verwenden Platzhalter wie <code>mirror.example.com</code> oder <code>192.0.2.10</code>.</p>
+    <p>Chicco70 · Stand: Dezember 2026 · Beispiele verwenden Platzhalter wie <code>mirror.example.com</code> oder <code>192.0.2.10</code>.</p>
     <nav aria-label="Rechtliches und Links">
       <a href="impressum.html">Impressum</a> ·
       <a href="datenschutz.html">Datenschutz</a> ·
